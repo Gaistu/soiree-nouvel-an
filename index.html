@@ -9996,20 +9996,33 @@ const texte=j=>$('#g-'+j).textContent.replaceAll('<@/script','</script').replace
 
 /* ============ CONNEXION : une seule pour toute la soirée, trois relais à la fois ============ */
 const RELAIS=TEST?[Q.get('relais')]:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+/* quatrième chemin : la base Firebase déjà utilisée par Noël Maudit. Elle passe par le port web normal, donc aussi quand un réseau bloque les relais.
+   Chaque appareil écrit dans 24 cases qui tournent : rien ne s'accumule. */
+const FB=TEST?(Q.get('db')?location.origin+'/db':''):'https://jeu-de-noel-c4c6f-default-rtdb.europe-west1.firebasedatabase.app';
+const fb={live:false,es:null,racine:'',moi:rid(8),n:0,files:new Map(),beat:0,
+ salle(c){const x=FB&&FB+'/rooms/soiree-'+c;if(x===this.racine)return;this.racine=x;this.live=false;if(x)this.ouvre()},
+ ouvre(){this.es?.close();const e=this.es=new EventSource(this.racine+'/m.json');this.beat=Date.now();const ok=()=>{if(e===this.es){this.beat=Date.now();if(!this.live){this.live=true;bus.etat()}}},non=()=>{if(e===this.es){this.live=false;bus.etat()}};
+  e.addEventListener('open',ok);e.addEventListener('keep-alive',ok);e.addEventListener('cancel',non);e.addEventListener('error',non);
+  e.addEventListener('put',v=>{ok();let o;try{o=JSON.parse(v.data)}catch{return}if(o.path!=='/'&&o.data&&typeof o.data.t==='string')bus.recu(o.data.t,String(o.data.s))})},
+ veille(){if(this.racine&&(this.es?.readyState===2||Date.now()-this.beat>50000)){this.live=false;bus.etat();this.ouvre()}},
+ dit(t,s){if(!this.racine||!this.live)return;const u=`${this.racine}/m/${this.moi}-${this.n++%24}.json?print=silent`,f=this.files.get(t)||{n:0,p:Promise.resolve()};if(f.n>25)return;f.n++;this.files.set(t,f);
+  f.p=f.p.then(()=>fetch(u,{method:'PUT',body:JSON.stringify({t,s}),signal:AbortSignal.timeout?.(5000)})).catch(()=>{}).then(()=>{f.n--})}};
+setInterval(()=>fb.veille(),3000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)fb.veille()});
 const bus={cs:[],vc:new Set(),vus:new Set(),
  go(){if(this.cs.length)return;for(const u of RELAIS)try{const c=mqtt.connect(u,{clientId:'soiree'+rid(12),clean:true,keepalive:25,reconnectPeriod:2500,connectTimeout:9000,queueQoSZero:false});
    c.on('connect',()=>{const t=[...new Set([...this.vc].flatMap(v=>[...v.t]))];if(t.length)c.subscribe(t,{qos:1},()=>this.etat());else this.etat()});
    c.on('close',()=>this.etat());c.on('error',()=>{});c.on('message',(t,m)=>this.recu(t,m.toString()));this.cs.push(c)}catch{}},
- up(){return this.cs.some(c=>c.connected)},
+ up(){return fb.live||this.cs.some(c=>c.connected)},
  etat(){const u=this.up();for(const v of this.vc)v._etat(u)},
  recu(t,s){let o;try{o=JSON.parse(s)}catch{return}if(!o||typeof o.i!=='string'||typeof o.m!=='string'||this.vus.has(o.i))return;this.vus.add(o.i);if(this.vus.size>1500)this.vus=new Set([...this.vus].slice(-600));
   for(const v of this.vc)if(v.t.has(t))v._emit('message',t,o.m)},
- dit(t,m,o){const s=JSON.stringify({i:rid(12),m:String(m)});for(const c of this.cs)if(c.connected)c.publish(t,s,{qos:o?.qos||0})}};
+ dit(t,m,o){const s=JSON.stringify({i:rid(12),m:String(m)});for(const c of this.cs)if(c.connected)c.publish(t,s,{qos:o?.qos||0});fb.dit(t,s)}};
 /* un « client MQTT » pour chaque jeu, branché sur la connexion commune */
 function client(){const h={};let on=false;const v={t:new Set(),get connected(){return bus.up()&&bus.vc.has(v)},
   on(e,f){(h[e]??=[]).push(f);return v},_emit(e,...a){for(const f of h[e]||[])try{f(...a)}catch(x){console.error(x)}},
   _etat(u){if(u!==on){on=u;v._emit(u?'connect':'close')}},
-  subscribe(t,o,cb){if(typeof o==='function')cb=o;t=[].concat(t);t.forEach(x=>v.t.add(x));let n=0;const fin=()=>{if(!n++)setTimeout(()=>cb?.(null),0)};for(const c of bus.cs)if(c.connected)c.subscribe(t,{qos:1},fin);return v},
+  subscribe(t,o,cb){if(typeof o==='function')cb=o;t=[].concat(t);t.forEach(x=>v.t.add(x));let n=0;const fin=()=>{if(!n++)setTimeout(()=>cb?.(null),0)};for(const c of bus.cs)if(c.connected)c.subscribe(t,{qos:1},fin);if(fb.live)fin();return v},
   publish(t,m,o){if(bus.vc.has(v))bus.dit(t,m,o);return v},reconnect(){},end(){bus.vc.delete(v);return v}};
  bus.vc.add(v);setTimeout(()=>v._etat(bus.up()),0);return v}
 const sujet=(c,x)=>`soiree-nouvel-an-2027/${c}/${x}`;
@@ -10039,7 +10052,7 @@ function tele(){
  function monter(){aff='';root.innerHTML=`<div class="barre"><button data-a="menu">Menu de la soirée</button><span>${E(JEUX[S.jeu].n)}</span><i></i><span id="ps"></span><span>Pour rejoindre : code <b>${S.code}</b></span><button data-a="zero">Recommencer à zéro</button><button data-a="plein">Plein écran</button></div>`;
   ouvrir(S.jeu,{role:'tv',code:S.code,nom:'',neuf:S.neuf},()=>lancer(S.jeu,true))}
  function menu(){fermer();S.jeu=null;S.run++;aff='';maj()}
- function brancher(){c?.end();c=client();c.on('connect',()=>{c.subscribe(sujet(S.code,'tel'),()=>{dit();dessine()})});c.on('close',dessine);c.on('message',(_,m)=>{try{recu(JSON.parse(m))}catch(e){console.error(e)}})}
+ function brancher(){fb.salle(S.code);c?.end();c=client();c.on('connect',()=>{c.subscribe(sujet(S.code,'tel'),()=>{dit();dessine()})});c.on('close',dessine);c.on('message',(_,m)=>{try{recu(JSON.parse(m))}catch(e){console.error(e)}})}
  function recu(m){if(typeof m.p!=='string'||!/^[a-z0-9]{8,20}$/.test(m.p))return;const n=String(m.n||'').trim().slice(0,12);let ch=false,p=S.pl.find(x=>x.p===m.p);
   if(m.a==='bye'){S.pl=S.pl.filter(x=>x.p!==m.p);if(S.mj?.p===m.p)S.mj=null;return maj()}
   if(!n)return dit();
@@ -10070,7 +10083,7 @@ const qr=u=>{const q=qrcode(0,'M');q.addData(u);q.make();return q.createSvgTag({
 
 /* ============ TÉLÉPHONE ============ */
 function telephone(code){
- document.body.className='ph';bus.go();let M=ls.get('moi')||{};if(!M.p)M={p:rid(14)};if(M.code!==code){M.code=code;M.r=null}ls.set('moi',M);
+ document.body.className='ph';bus.go();fb.salle(code);let M=ls.get('moi')||{};if(!M.p)M={p:rid(14)};if(M.code!==code){M.code=code;M.r=null}ls.set('moi',M);
  let S=null,vu=0,cle='',pan=false,html='',err='',sur='';const c=client(),pret=()=>M.r&&M.n;
  const dit=(a,x)=>c.publish(sujet(code,'tel'),JSON.stringify({a,p:M.p,n:pret()?M.n:'',r:M.r,...x}),{qos:a==='hi'?0:1});
  c.on('connect',()=>c.subscribe(sujet(code,'tv'),()=>{dit('hi');dessine()}));c.on('close',()=>dessine());

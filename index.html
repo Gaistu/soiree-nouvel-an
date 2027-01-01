@@ -3493,7 +3493,7 @@ button:disabled{opacity:.35;cursor:default}
 .corr button{min-width:50px;min-height:46px}
 .alerte{background:var(--non);color:#0b0e0f;padding:10px 16px;text-align:center}
 #carnet li{margin:0 0 14px;line-height:1.25}#carnet .r{font-size:21px}#carnet small{color:var(--gris);font-size:18px}
-#carnet details{border-top:2px solid var(--trait);padding:12px 0}#carnet summary{font-size:26px;cursor:pointer}#carnet ol{padding:14px 0 0 38px}
+.dv li{margin:0 0 14px;line-height:1.25}.dv small{color:var(--gris)}.dv summary{cursor:pointer;padding:12px 0;font-weight:700}.dv ol{padding:14px 0 0 38px}#carnet details{border-top:2px solid var(--trait);padding:12px 0}#carnet summary{font-size:26px;cursor:pointer}#carnet ol{padding:14px 0 0 38px}
 @media (prefers-reduced-motion:reduce){.bras.clap{animation:none}}
 </style></head><body><div id="app"></div>
 
@@ -3542,7 +3542,7 @@ function tele(){
   let pris=new Set(lire("vues",[]));
   const maj=(s)=>{ecrire("partie",S);dessine();diffuse();if(s)try{SONS[s]()}catch{}};
   const net=reseau(suj(S.code,"tel"),recu,ok=>{if(lien!==ok){lien=ok;if(S.phase=="salle")dessine()}if(ok)diffuse()});
-  const diffuse=()=>net.envoie(suj(S.code,"tv"),{seq:++seq,S:{...S,file:undefined,muet:!SOIREE.parle()}});
+  const diffuse=()=>net.envoie(suj(S.code,"tv"),{seq:++seq,S:{...S,file:undefined,muet:!SOIREE.parle(),dv:S.phase=="salle"||S.phase=="fin"?[...pris]:undefined}});
   setInterval(diffuse,4000);
   const mj=()=>S.js.find(j=>j.mj);
   function pioche(t,n){
@@ -3662,12 +3662,12 @@ function telephone(code){
   function mjVue(moi){
     const q=Q[S.q],corr=`<div style="margin-top:auto" class="corr">${[0,1].map(e=>`<span class="t${e}" style="color:var(--e)">${EQ[e]}</span><button data-a="score" data-e="${e}" data-v="-1" aria-label="Retirer un point">−</button><b>${S.sc[e]}</b><button data-a="score" data-e="${e}" data-v="1" aria-label="Ajouter un point">+</button>`).join("")}</div>`;
     const page=q?`<div class="page scen"><div class="rep">${h(q.r)}</div>${S.ton!=null&&S.phase=="jeu"?`<div class="note">(${TONS[S.ton]})</div>`:""}</div><div class="sol"><b>${h(q.f)}</b> <span>${q.a}</span><br>${h(q.p)}</div><a class="yt" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q.r.split(/ [–—] /)[0].slice(0,90)+" "+q.f+" extrait")}">Vrai extrait sur YouTube</a>`:"";
-    if(S.phase=="salle")return `<h1>${h(moi.nom)}, tu mènes le tournage</h1><p class="p">Garde ton téléphone pour toi : les réponses s'y affichent.</p><p>${EQ.map((n,e)=>`<span class="t${e}" style="color:var(--e)">${n}</span> : ${S.js.filter(j=>j.e===e).map(j=>h(j.nom)).join(", ")||"personne"}`).join("<br>")}</p><p class="p">Durée de la partie</p><div class="duo" style="grid-template-columns:1fr 1fr 1fr">${[16,24,32].map(n=>`<button data-a="total" data-v="${n}" class="${S.total==n?"sel":""}">${n} répliques</button>`).join("")}</div><button class="g" data-a="voix">Voix de la télé : ${S.voix?"oui":"non"}</button><p class="p">${S.muet&&S.voix?"Attention : ce navigateur n'a pas de voix française. Essaie Chrome ou Edge sur la télé.":S.voix?"La télé dit chaque réplique toute seule. C'est une voix de synthèse.":"C'est toi qui joues les répliques, ou le vrai extrait YouTube depuis ce téléphone."}</p><button class="g plein" data-a="commencer">Moteur !</button>`;
+    if(S.phase=="salle")return `<h1>${h(moi.nom)}, tu mènes le tournage</h1><p class="p">Garde ton téléphone pour toi : les réponses s'y affichent.</p><p>${EQ.map((n,e)=>`<span class="t${e}" style="color:var(--e)">${n}</span> : ${S.js.filter(j=>j.e===e).map(j=>h(j.nom)).join(", ")||"personne"}`).join("<br>")}</p><p class="p">Durée de la partie</p><div class="duo" style="grid-template-columns:1fr 1fr 1fr">${[16,24,32].map(n=>`<button data-a="total" data-v="${n}" class="${S.total==n?"sel":""}">${n} répliques</button>`).join("")}</div><button class="g" data-a="voix">Voix de la télé : ${S.voix?"oui":"non"}</button><p class="p">${S.muet&&S.voix?"Attention : ce navigateur n'a pas de voix française. Essaie Chrome ou Edge sur la télé.":S.voix?"La télé dit chaque réplique toute seule. C'est une voix de synthèse.":"C'est toi qui joues les répliques, ou le vrai extrait YouTube depuis ce téléphone."}</p><button class="g plein" data-a="commencer">Moteur !</button>${passees(S.dv)}`;
     if(S.phase=="theme")return `<h2 class="t${S.turn}"><span style="color:var(--e)">${EQ[S.turn]}</span> choisissent la bobine</h2><p class="p">Tu peux aussi toucher leur choix ici.</p>${themes()}${corr}`;
     if(S.phase=="jeu"){const u=S.bloq[0]||S.bloq[1];return `<h2>${u?`Seconde chance : ${EQ[S.bloq[0]?1:0]}`:S.voix?"La télé dit la réplique":"À toi de jouer la réplique"}</h2>${page}<div class="duo"><button data-a="dire">${S.voix?"Redire":"Faire dire par la télé"}</button><button data-a="voix">${S.voix?"Couper la voix":"Voix automatique"}</button><button data-a="ton">Ton imposé</button><button data-a="changer" ${u?"disabled":""}>Autre réplique</button><button data-a="vue" ${S.vue?"disabled":""}>Afficher la réplique</button><button data-a="indice" ${S.ind?"disabled":""}>Donner l'année</button></div><button class="g" data-a="reveler">Personne ne trouve</button>${u?`<button data-a="annuler">Annuler ma décision</button>`:""}${corr}`}
     if(S.phase=="buzz")return `<h1 class="t${S.buzz.e}" style="color:var(--e)">${h(S.buzz.nom)}</h1>${page}<button class="g vert" data-a="juge" data-v="3">Titre et personnage, +3</button><button class="g vert" data-a="juge" data-v="2">Titre seulement, +2</button><button class="g rouge" data-a="juge" data-v="0">Faux</button>${corr}`;
     if(S.phase=="res")return `<h2>${S.res.e===null?"Personne ne marque":`${EQ[S.res.e]} : +${pts(S.res.v)}`}</h2>${page}<button class="g plein" data-a="suite">Suite</button><button data-a="annuler">Annuler ma décision</button>${corr}`;
-    return `<h1>Coupez, c'est dans la boîte !</h1><p>${EQ[0]} ${S.sc[0]}, ${EQ[1]} ${S.sc[1]}.</p><button class="g plein" data-a="rejouer">Rejouer avec les mêmes équipes</button>`;
+    return `<h1>Coupez, c'est dans la boîte !</h1><p>${EQ[0]} ${S.sc[0]}, ${EQ[1]} ${S.sc[1]}.</p><button class="g plein" data-a="rejouer">Rejouer avec les mêmes équipes</button>${passees(S.dv)}`;
   }
   function jVue(j){
     const b=(t,on,c="")=>`<button class="buzz ${c}" ${on?'data-b="1"':"disabled"}>${t}</button>`;
@@ -3701,7 +3701,8 @@ function telephone(code){
 }
 
 /* ================= CARNET ET ACCUEIL ================= */
-function carnet(){app.innerHTML=`<div id="tel"><div class="haut rayures"></div><div class="corps" id="carnet"><h1>Carnet du maître du jeu</h1><p class="p">Les ${Q.length} répliques et leurs réponses, sans connexion. Quand la télé affiche un numéro, retrouve-le ici.</p>${BRUT.map((t,i)=>`<details><summary>${h(t.n)} (${t.q.length})</summary><ol>${t.q.map(r=>`<li><span class="r scen">${h(r[0])}</span><br><small>${h(r[1])}, ${r[2]}. ${h(r[3])}</small></li>`).join("")}</ol></details>`).join("")}</div></div>`}
+const passees=l=>l&&l.length?`<details class="dv"><summary>Répliques déjà passées (${l.length})</summary><p class="p">La plus récente en premier.</p><ol>${[...l].reverse().filter(i=>Q[i]).map(i=>`<li><span class="r scen">${h(Q[i].r)}</span><br><small>${h(Q[i].f)}, ${Q[i].a}. ${h(Q[i].p)}</small></li>`).join("")}</ol></details>`:"";
+function carnet(){const deja=lire("vues",[]);app.innerHTML=`<div id="tel"><div class="haut rayures"></div><div class="corps" id="carnet"><h1>Carnet du maître du jeu</h1><p class="p">Les ${Q.length} répliques et leurs réponses, sans connexion. Quand la télé affiche un numéro, retrouve-le ici.</p>${passees(deja)||`<p class="p">Aucune réplique déjà passée sur cet appareil. La liste est gardée par l'ordinateur ou la télé qui affichait le jeu.</p>`}${BRUT.map((t,i)=>`<details><summary>${h(t.n)} (${t.q.length})</summary><ol>${t.q.map(r=>`<li><span class="r scen">${h(r[0])}</span><br><small>${h(r[1])}, ${r[2]}. ${h(r[3])}</small></li>`).join("")}</ol></details>`).join("")}</div></div>`}
 function accueil(){
   const j=P.has("j");
   app.innerHTML=`<div id="tel"><div class="haut rayures"></div><div class="corps" style="justify-content:center"><h1 style="font-size:72px">Coupez !</h1><p class="p">Le blind test des répliques de films et de séries.</p>
@@ -10580,7 +10581,7 @@ function telephone(code){
 
 /* ============ ACCUEIL ============ */
 function accueil(){document.body.className='ph';const t=ls.get('tv');
- root.innerHTML=`<main class="pg">${raies()}<h1>La Soirée du Nouvel An</h1><p>Huit jeux, un seul code.</p><button class="bt" id="tv">${t?.code?'Reprendre la soirée sur cette télé':'Cet écran est la télé'}</button><form><label>Avec un téléphone, tape le code affiché sur la télé<input id="cd" maxlength="5" autocapitalize="characters" autocomplete="off"></label><p></p><button class="bt s">Rejoindre</button></form><h2>Sans connexion</h2><button class="bt s" data-c="casse">Carnet de secours du Casse de Minuit</button><button class="bt s" data-c="coupez">Carnet des répliques de Coupez !</button></main>`;
+ root.innerHTML=`<main class="pg">${raies()}<h1>La Soirée du Nouvel An</h1><p>Huit jeux, un seul code.</p><button class="bt" id="tv">${t?.code?'Reprendre la soirée sur cette télé':'Cet écran est la télé'}</button><form><label>Avec un téléphone, tape le code affiché sur la télé<input id="cd" maxlength="5" autocapitalize="characters" autocomplete="off"></label><p></p><button class="bt s">Rejoindre</button></form><h2>Sans connexion</h2><button class="bt s" data-c="casse">Carnet de secours du Casse de Minuit</button><button class="bt s" data-c="coupez">Coupez ! : toutes les répliques et celles déjà passées</button></main>`;
  $('#tv').onclick=()=>{root.innerHTML='';tele()};
  $('form').onsubmit=e=>{e.preventDefault();const c=$('#cd').value.trim().toUpperCase();if(/^[A-Z]{5}$/.test(c)){history.replaceState(null,'','#'+c);root.innerHTML='';telephone(c)}else $('#cd').focus()};
  root.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const j=b.dataset.c;root.style.cssText='display:flex;flex-direction:column;height:100dvh';root.innerHTML=`<div class="haut"><span>${JEUX[j].n}</span><i></i><button onclick="location.reload()">Retour</button></div>`;const go=()=>ouvrir(j,{role:'carnet',code:'',nom:''},go);go()})}

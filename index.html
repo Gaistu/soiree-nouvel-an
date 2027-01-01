@@ -12,7 +12,7 @@ iframe{border:0;display:block;width:100%;background:var(--n)}
 .casse{--c:#d9b25a;--i:#10271e;--t:Limelight,serif;--k:.9}.son{--c:#ff6a2b;--i:#14131f;--t:"Bowlby One",Impact,sans-serif;--k:.82}.coupez{--c:#eef1ea;--i:#1b2224;--t:"Permanent Marker",cursive;--k:1}
 .sauce{--c:#8fce3c;--i:#11240a;--t:Bungee,Impact,sans-serif;--k:.8}.chiffre{--c:#f7c400;--i:#15130d;--t:BC,"Arial Narrow",sans-serif;--k:1.12;--w:900}.minute{--c:#d3122f;--i:#fff;--t:Anton,Impact,sans-serif;--k:1.1}
 
-.reflexe{--c:#6dffab;--i:#06210f;--t:Bungee,Impact,sans-serif;--k:.86}.zoom{--c:#b48bff;--i:#1c1038;--t:"Bowlby One",Impact,sans-serif;--k:.82}.ordre{--c:#2fd6e6;--i:#04282d;--t:BC,"Arial Narrow",sans-serif;--k:1.15;--w:900}.carte{--c:#4aa8ff;--i:#04203a;--t:Anton,Impact,sans-serif;--k:1.1}.coffre{--c:#a9c1d6;--i:#12202c;--t:Limelight,serif;--k:.95}.top5{--c:#ff5f9e;--i:#2b0618;--t:Bungee,Impact,sans-serif;--k:.95}.mot{--c:#ff9d5c;--i:#2a1200;--t:BC,"Arial Narrow",sans-serif;--k:1.15;--w:900}
+.reflexe{--c:#6dffab;--i:#06210f;--t:Bungee,Impact,sans-serif;--k:.86}.zoom{--c:#b48bff;--i:#1c1038;--t:"Bowlby One",Impact,sans-serif;--k:.82}.ordre{--c:#2fd6e6;--i:#04282d;--t:BC,"Arial Narrow",sans-serif;--k:1.15;--w:900}.carte{--c:#4aa8ff;--i:#04203a;--t:Anton,Impact,sans-serif;--k:1.1}.coffre{--c:#a9c1d6;--i:#12202c;--t:Limelight,serif;--k:.95}.top5{--c:#ff5f9e;--i:#2b0618;--t:Bungee,Impact,sans-serif;--k:.95}.pyramide{--c:#f0cf8e;--i:#2a1c0c;--t:BC,"Arial Narrow",sans-serif;--k:1.12;--w:900}.mot{--c:#ff9d5c;--i:#2a1200;--t:BC,"Arial Narrow",sans-serif;--k:1.15;--w:900}
 .raies{display:flex;gap:.35em;transform:skewX(-14deg);height:1em}.raies i{flex:1;background:var(--c)}
 svg.art{display:block;fill:none;stroke:currentColor;stroke-width:5;overflow:visible}svg.art .p{fill:currentColor;stroke:none}svg.art .v{fill:var(--fond);stroke:none}
 .tn{transform-box:view-box;transform-origin:100px 100px}
@@ -31,7 +31,7 @@ body.tv{overflow:hidden;height:100vh;--u:min(1vw,1.7778vh)}
 .tu>*{position:absolute;transform:skewX(8deg)}
 .tu .art{width:calc(var(--u)*22);height:calc(var(--u)*22);left:50%;top:calc(var(--u)*1.6);margin-left:calc(var(--u)*-11);opacity:.26;transition:opacity .25s}
 .tu.on .art{opacity:1;margin-left:calc(var(--u)*-8)}
-.tu .vt{left:50%;bottom:calc(var(--u)*3);writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font:var(--w,400) calc(var(--u)*2.65*var(--k))/1 var(--t);white-space:nowrap;transition:opacity .15s}
+.tu .vt{left:50%;bottom:calc(var(--u)*3);writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font:var(--w,400) calc(var(--u)*2.5*var(--k))/1 var(--t);white-space:nowrap;transition:opacity .15s}
 .tu.on .vt{opacity:0}
 .tu .in{left:calc(var(--u)*4.6);bottom:calc(var(--u)*2.4);width:calc(var(--u)*25);opacity:0;visibility:hidden;transition:opacity .12s}
 .tu.on .in{opacity:1;visibility:visible;transition:opacity .25s .16s}
@@ -10133,7 +10133,7 @@ function tele(){
   maj(){ls.set(cle,S);ecran();envoie()}};
  const classe=()=>K.eq()?[0,1].map(e=>({n:EQ[e],s:S.sc[e],e})).sort((a,b)=>b.s-a.s):[...K.js()].sort((a,b)=>b.s-a.s);
  const reste=()=>S.pause||(S.fin?Math.max(0,S.fin-Date.now()):0);
- const manque=()=>{const l=K.la();if(K.eq())return[0,1].every(e=>l.some(p=>p.e===e))?'':'Il faut au moins un joueur dans chaque équipe.';return l.length<JEU.min?`Il manque ${plur(JEU.min-l.length,'joueur')}.`:''};
+ const manque=()=>{const l=K.la();if(K.eq()){const k=JEU.parEq||1;return[0,1].every(e=>l.filter(p=>p.e===e).length>=k)?'':`Il faut au moins ${plur(k,'joueur')} dans chaque équipe.`};return l.length<JEU.min?`Il manque ${plur(JEU.min-l.length,'joueur')}.`:''};
  function envoie(seul){if(!c.connected)return;const h=K.chef(),base={s:++seq,ph:S.ph,st:S.st,l:reste(),t:!!S.fin||!!S.pause,pa:!!S.pause,o:S.o,sc:S.sc,eq:K.eq(),q:S.ph==='lobby'?manque():'',P:S.P.map(p=>({p:p.p,n:p.n,e:p.e,s:p.s,on:on(p),out:p.out}))};
   for(const p of S.P)if((!seul||seul===p)&&(on(p)))c.publish(TOP+'p/'+p.p,JSON.stringify({...base,chef:p===h,mj:p.mj,d:S.ph==='lobby'||S.ph==='fin'?null:JEU.vue(p)}))}
  function options(tag){return JEU.opt.map(o=>`<div class="${tag}"><span>${o.l}</span>${o.v.map(v=>`<button data-t="opt" data-k="${o.k}" data-v="${v}" aria-pressed="${S.o[o.k]===v}">${o.f?o.f(v):v}</button>`).join('')}</div>`).join('')}
@@ -10320,7 +10320,7 @@ function tele(){
   maj(){ls.set(cle,S);ecran();envoie()}};
  const classe=()=>K.eq()?[0,1].map(e=>({n:EQ[e],s:S.sc[e],e})).sort((a,b)=>b.s-a.s):[...K.js()].sort((a,b)=>b.s-a.s);
  const reste=()=>S.pause||(S.fin?Math.max(0,S.fin-Date.now()):0);
- const manque=()=>{const l=K.la();if(K.eq())return[0,1].every(e=>l.some(p=>p.e===e))?'':'Il faut au moins un joueur dans chaque équipe.';return l.length<JEU.min?`Il manque ${plur(JEU.min-l.length,'joueur')}.`:''};
+ const manque=()=>{const l=K.la();if(K.eq()){const k=JEU.parEq||1;return[0,1].every(e=>l.filter(p=>p.e===e).length>=k)?'':`Il faut au moins ${plur(k,'joueur')} dans chaque équipe.`};return l.length<JEU.min?`Il manque ${plur(JEU.min-l.length,'joueur')}.`:''};
  function envoie(seul){if(!c.connected)return;const h=K.chef(),base={s:++seq,ph:S.ph,st:S.st,l:reste(),t:!!S.fin||!!S.pause,pa:!!S.pause,o:S.o,sc:S.sc,eq:K.eq(),q:S.ph==='lobby'?manque():'',P:S.P.map(p=>({p:p.p,n:p.n,e:p.e,s:p.s,on:on(p),out:p.out}))};
   for(const p of S.P)if((!seul||seul===p)&&(on(p)))c.publish(TOP+'p/'+p.p,JSON.stringify({...base,chef:p===h,mj:p.mj,d:S.ph==='lobby'||S.ph==='fin'?null:JEU.vue(p)}))}
  function options(tag){return JEU.opt.map(o=>`<div class="${tag}"><span>${o.l}</span>${o.v.map(v=>`<button data-t="opt" data-k="${o.k}" data-v="${v}" aria-pressed="${S.o[o.k]===v}">${o.f?o.f(v):v}</button>`).join('')}</div>`).join('')}
@@ -10508,7 +10508,7 @@ function tele(){
   maj(){ls.set(cle,S);ecran();envoie()}};
  const classe=()=>K.eq()?[0,1].map(e=>({n:EQ[e],s:S.sc[e],e})).sort((a,b)=>b.s-a.s):[...K.js()].sort((a,b)=>b.s-a.s);
  const reste=()=>S.pause||(S.fin?Math.max(0,S.fin-Date.now()):0);
- const manque=()=>{const l=K.la();if(K.eq())return[0,1].every(e=>l.some(p=>p.e===e))?'':'Il faut au moins un joueur dans chaque équipe.';return l.length<JEU.min?`Il manque ${plur(JEU.min-l.length,'joueur')}.`:''};
+ const manque=()=>{const l=K.la();if(K.eq()){const k=JEU.parEq||1;return[0,1].every(e=>l.filter(p=>p.e===e).length>=k)?'':`Il faut au moins ${plur(k,'joueur')} dans chaque équipe.`};return l.length<JEU.min?`Il manque ${plur(JEU.min-l.length,'joueur')}.`:''};
  function envoie(seul){if(!c.connected)return;const h=K.chef(),base={s:++seq,ph:S.ph,st:S.st,l:reste(),t:!!S.fin||!!S.pause,pa:!!S.pause,o:S.o,sc:S.sc,eq:K.eq(),q:S.ph==='lobby'?manque():'',P:S.P.map(p=>({p:p.p,n:p.n,e:p.e,s:p.s,on:on(p),out:p.out}))};
   for(const p of S.P)if((!seul||seul===p)&&(on(p)))c.publish(TOP+'p/'+p.p,JSON.stringify({...base,chef:p===h,mj:p.mj,d:S.ph==='lobby'||S.ph==='fin'?null:JEU.vue(p)}))}
  function options(tag){return JEU.opt.map(o=>`<div class="${tag}"><span>${o.l}</span>${o.v.map(v=>`<button data-t="opt" data-k="${o.k}" data-v="${v}" aria-pressed="${S.o[o.k]===v}">${o.f?o.f(v):v}</button>`).join('')}</div>`).join('')}
@@ -10706,7 +10706,7 @@ function tele(){
   maj(){ls.set(cle,S);ecran();envoie()}};
  const classe=()=>K.eq()?[0,1].map(e=>({n:EQ[e],s:S.sc[e],e})).sort((a,b)=>b.s-a.s):[...K.js()].sort((a,b)=>b.s-a.s);
  const reste=()=>S.pause||(S.fin?Math.max(0,S.fin-Date.now()):0);
- const manque=()=>{const l=K.la();if(K.eq())return[0,1].every(e=>l.some(p=>p.e===e))?'':'Il faut au moins un joueur dans chaque équipe.';return l.length<JEU.min?`Il manque ${plur(JEU.min-l.length,'joueur')}.`:''};
+ const manque=()=>{const l=K.la();if(K.eq()){const k=JEU.parEq||1;return[0,1].every(e=>l.filter(p=>p.e===e).length>=k)?'':`Il faut au moins ${plur(k,'joueur')} dans chaque équipe.`};return l.length<JEU.min?`Il manque ${plur(JEU.min-l.length,'joueur')}.`:''};
  function envoie(seul){if(!c.connected)return;const h=K.chef(),base={s:++seq,ph:S.ph,st:S.st,l:reste(),t:!!S.fin||!!S.pause,pa:!!S.pause,o:S.o,sc:S.sc,eq:K.eq(),q:S.ph==='lobby'?manque():'',P:S.P.map(p=>({p:p.p,n:p.n,e:p.e,s:p.s,on:on(p),out:p.out}))};
   for(const p of S.P)if((!seul||seul===p)&&(on(p)))c.publish(TOP+'p/'+p.p,JSON.stringify({...base,chef:p===h,mj:p.mj,d:S.ph==='lobby'||S.ph==='fin'?null:JEU.vue(p)}))}
  function options(tag){return JEU.opt.map(o=>`<div class="${tag}"><span>${o.l}</span>${o.v.map(v=>`<button data-t="opt" data-k="${o.k}" data-v="${v}" aria-pressed="${S.o[o.k]===v}">${o.f?o.f(v):v}</button>`).join('')}</div>`).join('')}
@@ -10912,7 +10912,7 @@ function tele(){
   maj(){ls.set(cle,S);ecran();envoie()}};
  const classe=()=>K.eq()?[0,1].map(e=>({n:EQ[e],s:S.sc[e],e})).sort((a,b)=>b.s-a.s):[...K.js()].sort((a,b)=>b.s-a.s);
  const reste=()=>S.pause||(S.fin?Math.max(0,S.fin-Date.now()):0);
- const manque=()=>{const l=K.la();if(K.eq())return[0,1].every(e=>l.some(p=>p.e===e))?'':'Il faut au moins un joueur dans chaque équipe.';return l.length<JEU.min?`Il manque ${plur(JEU.min-l.length,'joueur')}.`:''};
+ const manque=()=>{const l=K.la();if(K.eq()){const k=JEU.parEq||1;return[0,1].every(e=>l.filter(p=>p.e===e).length>=k)?'':`Il faut au moins ${plur(k,'joueur')} dans chaque équipe.`};return l.length<JEU.min?`Il manque ${plur(JEU.min-l.length,'joueur')}.`:''};
  function envoie(seul){if(!c.connected)return;const h=K.chef(),base={s:++seq,ph:S.ph,st:S.st,l:reste(),t:!!S.fin||!!S.pause,pa:!!S.pause,o:S.o,sc:S.sc,eq:K.eq(),q:S.ph==='lobby'?manque():'',P:S.P.map(p=>({p:p.p,n:p.n,e:p.e,s:p.s,on:on(p),out:p.out}))};
   for(const p of S.P)if((!seul||seul===p)&&(on(p)))c.publish(TOP+'p/'+p.p,JSON.stringify({...base,chef:p===h,mj:p.mj,d:S.ph==='lobby'||S.ph==='fin'?null:JEU.vue(p)}))}
  function options(tag){return JEU.opt.map(o=>`<div class="${tag}"><span>${o.l}</span>${o.v.map(v=>`<button data-t="opt" data-k="${o.k}" data-v="${v}" aria-pressed="${S.o[o.k]===v}">${o.f?o.f(v):v}</button>`).join('')}</div>`).join('')}
@@ -11214,7 +11214,7 @@ function tele(){
   maj(){ls.set(cle,S);ecran();envoie()}};
  const classe=()=>K.eq()?[0,1].map(e=>({n:EQ[e],s:S.sc[e],e})).sort((a,b)=>b.s-a.s):[...K.js()].sort((a,b)=>b.s-a.s);
  const reste=()=>S.pause||(S.fin?Math.max(0,S.fin-Date.now()):0);
- const manque=()=>{const l=K.la();if(K.eq())return[0,1].every(e=>l.some(p=>p.e===e))?'':'Il faut au moins un joueur dans chaque équipe.';return l.length<JEU.min?`Il manque ${plur(JEU.min-l.length,'joueur')}.`:''};
+ const manque=()=>{const l=K.la();if(K.eq()){const k=JEU.parEq||1;return[0,1].every(e=>l.filter(p=>p.e===e).length>=k)?'':`Il faut au moins ${plur(k,'joueur')} dans chaque équipe.`};return l.length<JEU.min?`Il manque ${plur(JEU.min-l.length,'joueur')}.`:''};
  function envoie(seul){if(!c.connected)return;const h=K.chef(),base={s:++seq,ph:S.ph,st:S.st,l:reste(),t:!!S.fin||!!S.pause,pa:!!S.pause,o:S.o,sc:S.sc,eq:K.eq(),q:S.ph==='lobby'?manque():'',P:S.P.map(p=>({p:p.p,n:p.n,e:p.e,s:p.s,on:on(p),out:p.out}))};
   for(const p of S.P)if((!seul||seul===p)&&(on(p)))c.publish(TOP+'p/'+p.p,JSON.stringify({...base,chef:p===h,mj:p.mj,d:S.ph==='lobby'||S.ph==='fin'?null:JEU.vue(p)}))}
  function options(tag){return JEU.opt.map(o=>`<div class="${tag}"><span>${o.l}</span>${o.v.map(v=>`<button data-t="opt" data-k="${o.k}" data-v="${v}" aria-pressed="${S.o[o.k]===v}">${o.f?o.f(v):v}</button>`).join('')}</div>`).join('')}
@@ -11445,7 +11445,246 @@ function tele(){
   maj(){ls.set(cle,S);ecran();envoie()}};
  const classe=()=>K.eq()?[0,1].map(e=>({n:EQ[e],s:S.sc[e],e})).sort((a,b)=>b.s-a.s):[...K.js()].sort((a,b)=>b.s-a.s);
  const reste=()=>S.pause||(S.fin?Math.max(0,S.fin-Date.now()):0);
- const manque=()=>{const l=K.la();if(K.eq())return[0,1].every(e=>l.some(p=>p.e===e))?'':'Il faut au moins un joueur dans chaque équipe.';return l.length<JEU.min?`Il manque ${plur(JEU.min-l.length,'joueur')}.`:''};
+ const manque=()=>{const l=K.la();if(K.eq()){const k=JEU.parEq||1;return[0,1].every(e=>l.filter(p=>p.e===e).length>=k)?'':`Il faut au moins ${plur(k,'joueur')} dans chaque équipe.`};return l.length<JEU.min?`Il manque ${plur(JEU.min-l.length,'joueur')}.`:''};
+ function envoie(seul){if(!c.connected)return;const h=K.chef(),base={s:++seq,ph:S.ph,st:S.st,l:reste(),t:!!S.fin||!!S.pause,pa:!!S.pause,o:S.o,sc:S.sc,eq:K.eq(),q:S.ph==='lobby'?manque():'',P:S.P.map(p=>({p:p.p,n:p.n,e:p.e,s:p.s,on:on(p),out:p.out}))};
+  for(const p of S.P)if((!seul||seul===p)&&(on(p)))c.publish(TOP+'p/'+p.p,JSON.stringify({...base,chef:p===h,mj:p.mj,d:S.ph==='lobby'||S.ph==='fin'?null:JEU.vue(p)}))}
+ function options(tag){return JEU.opt.map(o=>`<div class="${tag}"><span>${o.l}</span>${o.v.map(v=>`<button data-t="opt" data-k="${o.k}" data-v="${v}" aria-pressed="${S.o[o.k]===v}">${o.f?o.f(v):v}</button>`).join('')}</div>`).join('')}
+ function ecran(){
+  let h;const L=K.js();
+  if(S.ph==='lobby'){const m=manque();h=`<div class="ec" style="grid-template-rows:1fr"><div class="sc"><div class="sal"><div><h1>${JEU.n}</h1><ul class="rl">${JEU.regle(S.o).map(x=>`<li>${x}</li>`).join('')}</ul>${K.eq()?`<div class="tab">${[0,1].map(e=>`<div class="e${e}"><h2>${EQ[e]}</h2><p>${K.de(e).map(p=>E(p.n)).join(', ')||'Personne pour l’instant'}</p></div>`).join('')}</div>`:`<p>${L.length?L.map(p=>E(p.n)).join(', '):'Les joueurs apparaissent ici.'}</p>`}${options('opt')}<div class="opt"><button class="big" data-t="go" style="background:var(--c);color:var(--i)" ${m?'disabled':''}>Commencer</button><p>${m}</p></div></div><div class="qr">${SO.qr(SO.url)}<b>${SO.code}</b></div></div></div></div>`}
+  else{const fin=S.ph==='fin',cl=classe(),lead=fin&&cl.length>1&&cl[0].s===cl[1].s;
+   h=`<div class="ec"><div class="hd"><span class="ti">${JEU.n}</span><span>${fin?'':JEU.info?.()||''}</span><i></i>${fin?'':`${S.fin||S.pause?`<button data-t="pause">${S.pause?'Reprendre':'Pause'}</button>`:''}<button data-t="suite">Passer</button>`}<button data-t="stop">${fin?'Retour aux réglages':'Arrêter'}</button></div>
+   <div class="sc"><div class="ct">${S.pause?'<h1>Pause</h1>':fin?`<h1>${K.eq()?lead?'Égalité !':EQ[cl[0].e]+' gagne !':JEU.bravo?.(cl)||(lead?'Égalité !':E(cl[0]?.n)+' gagne !')}</h1><div class="pod">${cl.slice(0,6).map(p=>`<div><span>${E(p.n)}</span><i></i><b>${p.s}</b></div>`).join('')}</div>${JEU.bilan?.()||''}<button class="big" data-t="go">Rejouer</button>`:JEU.ecran()}</div></div>
+   <div class="ft">${fin?'':K.eq()?[0,1].map(e=>`<span class="eq e${e} ${S.x.te!=null&&S.x.te!==e?'pale':''}">${EQ[e]}<small>${K.de(e).map(p=>E(p.n)).join(', ')}</small><b>${S.sc[e]}</b></span>`).join(''):cl.map(p=>`<span class="${on(p)?'':'off'} ${JEU.actif?.()===p.p?'ici':''}">${E(p.n)}<b>${p.s}</b></span>`).join('')}</div></div>`}
+  if(h!==html){html=h;const f=document.activeElement?.dataset?.t;app.innerHTML=h;if(f)$(`[data-t="${f}"]`)?.focus({preventScroll:true})}
+  ajuste();JEU.apresTv?.();tic()}
+ // un contenu trop haut est réduit plutôt que coupé
+ function ajuste(){const e=$('.ct')||$('.sal>div');if(!e)return;e.style.zoom=1;const m=(e.parentElement.classList.contains('sal')?innerHeight:e.parentElement.clientHeight)-10,h=e.scrollHeight;if(h>m)e.style.zoom=Math.max(.45,m/h)}
+ addEventListener('resize',ajuste);document.fonts?.ready.then(ajuste);
+ let sec=-1;function tic(){const l=reste(),s=Math.ceil(l/1000);for(const e of $$('.chrono')){const t=S.fin||S.pause?s+'':'';if(e.textContent!==t)e.textContent=t;e.classList.toggle('vite',!!t&&s<=10)}if(s!==sec){sec=s;if(S.fin&&s>0&&s<=5)son.tic()}}
+ function agir(p,a){ // p : joueur, ou null si l'action vient de la télé
+  const ch=!p||K.chef()===p,t=a.t,v=a.v;
+  if(t==='nomme'&&p){p.e=v===1?1:0;return K.maj()}
+  if(t==='out'&&p&&p.mj){p.out=!p.out;if(S.ph==='lobby'&&!p.out)p.e=K.de(0).length-1>K.de(1).length?1:0;return K.maj()}
+  if(t==='trait')return JEU.agir(p,t,v);
+  if(a.st!=null&&a.st!==S.st)return envoie(p);
+  if(ch){
+   if(t==='opt'&&S.ph==='lobby'){const o=JEU.opt.find(o=>o.k===a.k);if(o&&o.v.includes(v)){S.o[a.k]=v;K.maj()}return}
+   if(t==='retirer'){const q=K.j(v);if(q){S.P=S.P.filter(x=>x!==q);K.maj()}return}
+   if(t==='go'&&/lobby|fin/.test(S.ph)){if(manque()){if(S.ph==='fin'){K.ph('lobby');K.maj()}return}S.sc=[0,0];for(const q of S.P)q.s=0;S.x={};son.go();JEU.debut();return K.maj()}
+   if(t==='stop'&&S.ph!=='lobby'){K.ph('lobby');S.x={};return K.maj()}
+   if(t==='pause'){if(S.pause){S.fin=Date.now()+S.pause;S.pause=0}else if(S.fin){S.pause=Math.max(300,S.fin-Date.now());S.fin=0}return K.maj()}
+   if(t==='suite'&&!/lobby|fin/.test(S.ph)){S.pause=0;JEU.suite();return K.maj()}}
+  if(/lobby|fin/.test(S.ph)||S.pause)return;
+  if(JEU.agir(p,t,v,ch)!==false)K.maj()}
+ c.on('connect',()=>c.subscribe(TOP+'tv',()=>{K.maj()}));
+ c.on('message',(_,m)=>{let a;try{a=JSON.parse(m)}catch{return}if(typeof a.p!=='string'||!/^[a-z0-9]{8,20}$/.test(a.p))return;let p=K.j(a.p),ch=false;
+  if(!p){if(a.t!=='hi'||S.P.length>=30)return;p={p:a.p,n:'',s:0,e:K.de(0).length>K.de(1).length?1:0,out:false};S.P.push(p);ch=true;son.pop()}
+  const n=String(a.n||'').trim().slice(0,12)||'Joueur';if(p.n!==n||!on(p)||!!p.mj!==!!a.mj)ch=true;p.n=n;p.mj=!!a.mj;p.vu=Date.now();
+  if(a.t!=='hi')agir(p,a);if(ch)K.maj();else if(a.t==='hi')envoie(p)});
+ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;son.ok_();const t=b.dataset.t;if(t==='stop'&&S.ph!=='fin'&&!confirm('Arrêter cette partie et revenir aux réglages ?'))return;let v=b.dataset.v;if(v!=null&&/^-?\d+$/.test(v))v=+v;agir(null,{t,v,k:b.dataset.k,st:S.st})});
+ addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&!/lobby|fin/.test(S.ph))agir(null,{t:'suite',st:S.st})});
+ let vus='';setInterval(()=>{tic();if(S.fin&&Date.now()>=S.fin){S.fin=0;son.fin();JEU.temps?.();K.maj()}},200);
+ setInterval(()=>{const v=S.P.map(p=>+on(p)).join('')+K.chef()?.p;const a=JEU.veille&&!/lobby|fin/.test(S.ph)&&!S.pause&&JEU.veille();if(v!==vus||a){vus=v;K.maj()}else envoie()},3000);
+ K.maj()}
+
+/* ================= TÉLÉPHONE ================= */
+let D=null,G0=null;
+function telephone(){
+ const c=SO.mqtt.connect();let vu=0,cle='',at=0,bloque='',clePrec='';
+ const dit=(t,x)=>c.publish(TOP+'tv',JSON.stringify({p:SO.p,n:SO.nom,mj:SO.role==='mj',t,...x}),{qos:t==='hi'?0:1});
+ window.agir=(t,v,k)=>dit(t,{v,k,st:D?.st});window.dessine=dessine;
+ c.on('connect',()=>c.subscribe(TOP+'p/'+SO.p,()=>{dit('hi');dessine()}));
+ c.on('message',(_,m)=>{let o;try{o=JSON.parse(m)}catch{return}if(D&&o.s<=D.s)return;if(!D||D.st!==o.st||JSON.stringify(D.d)!==JSON.stringify(o.d))bloque='';D=o;vu=at=Date.now();dessine()});
+ const moi=()=>D.P.find(p=>p.p===SO.p)||{};
+ function corps(){
+  if(!D)return`<div class="co"><h1>${JEU.n}</h1><p>J’attends la télé…</p></div>`;
+  const m=moi(),fin=D.ph==='fin',lob=D.ph==='lobby';let h=`<div class="tt"><span>${E(m.n)}${D.eq&&!m.out?', '+EQ[m.e].toLowerCase():m.out?', hors jeu':''}</span><b>${lob?'':D.eq?D.sc.join(' – '):m.out?'':m.s}</b></div>`;
+  if(lob){h+=`<div class="co h"><h1>${JEU.n}</h1>${D.eq&&!m.out?`<div class="de">${[0,1].map(e=>`<button class="bt e${e}" data-t="nomme" data-v="${e}" aria-pressed="${m.e===e}">${EQ[e]}</button>`).join('')}</div>`:''}
+   ${D.chef?`${JEU.opt.map(o=>`<div class="seg"><span>${o.l}</span>${o.v.map(v=>`<button data-t="opt" data-k="${o.k}" data-v="${v}" aria-pressed="${D.o[o.k]===v}">${o.f?o.f(v):v}</button>`).join('')}</div>`).join('')}<button class="bt c g" data-t="go" ${D.q?'disabled':''}>Commencer</button><p>${D.q}</p>`:'<p>La partie commence bientôt. Les règles sont sur la télé.</p>'}
+   ${D.mj?`<button class="bt" data-t="out">${m.out?'Je veux jouer aussi':'Je mène sans jouer'}</button>`:''}
+   <div class="li">${D.P.map(p=>`<div style="${p.on?'':'opacity:.5'}">${E(p.n)}${D.eq&&!p.out?`<small>${EQ[p.e].slice(7)}</small>`:p.out?'<small>mène sans jouer</small>':''}<i></i>${D.chef&&p.p!==SO.p?`<button data-t="retirer" data-v="${p.p}">Retirer</button>`:''}</div>`).join('')}</div></div>`}
+  else if(D.pa)h+='<div class="co"><h1>Pause</h1></div>';
+  else if(fin){const l=D.eq?null:[...D.P].filter(p=>!p.out).sort((a,b)=>b.s-a.s),r=l?l.filter(p=>p.s>m.s).length+1:0;h+=`<div class="co"><h1>${D.eq?D.sc[0]===D.sc[1]?'Égalité !':D.sc[m.e]>D.sc[1-m.e]?'Victoire !':'Perdu de peu, ou pas.':l.length<2?`Terminé : ${plur(m.s,'point')}`:m.out?'Partie terminée':r===1?'Victoire !':`Tu finis ${r}e`}</h1>${D.chef?'<button class="bt c g" data-t="go">Rejouer</button><button class="bt" data-t="stop">Changer les réglages</button>':'<p>Le meneur relance quand il veut.</p>'}</div>`}
+  else h+=JEU.tel(D.d,m,D);
+  if(D.chef&&!lob&&!fin)h+=`<div class="rg"><button data-t="suite">Passer</button>${D.t?`<button data-t="pause">${D.pa?'Reprendre':'Pause'}</button>`:''}<button data-t="stop">${sur?'Toucher encore':'Finir la partie'}</button></div>`;
+  return h}
+ let sur=0;
+ function dessine(){
+  const perdu=!c.connected?'Connexion perdue, je réessaie…':D&&Date.now()-vu>13000?'La télé ne répond plus.':'';
+  const h=`<main class="pg">${perdu?`<p class="av">${perdu}</p>`:''}${corps()}</main>`,loc=D?.d&&JEU.cle?.(D.d,D);
+  if(loc&&loc===clePrec&&!perdu&&!D.pa){JEU.apres?.(D.d,D,false);return tic()} // épreuve ou dessin en cours : on ne touche pas à l'écran
+  if(h===cle)return tic();const i=$$('input[id]').map(e=>[e.id,e.value,e===document.activeElement]),op=$$('details[open]').length;cle=h;clePrec=D?.pa||perdu?'':loc||'';app.innerHTML=h;
+  for(const[id,v,f]of i){const e=document.getElementById(id);if(e){e.value=v;if(f)e.focus()}}if(op)$$('details').forEach(e=>e.open=true);
+  if(bloque)$$('[data-t]').forEach(b=>{if(b.dataset.t===bloque)b.disabled=true});
+  if(D?.d&&!D.pa)JEU.apres?.(D.d,D,true);tic()}
+ function tic(){if(!D)return;const l=D.pa?D.l:Math.max(0,D.l-(Date.now()-at));for(const e of $$('.chrono')){const t=D.t?Math.ceil(l/1000)+'':'';if(e.textContent!==t)e.textContent=t;e.classList.toggle('vite',!!t&&l<10000)}}
+ app.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||b.disabled||b.tagName==='FORM')return;son.ok_();const t=b.dataset.t;let v=b.dataset.v;if(v!=null&&/^-?\d+$/.test(v))v=+v;
+  if(t==='stop'&&D.ph!=='fin'){if(!sur){sur=1;dessine();setTimeout(()=>{sur=0;dessine()},3000);return}sur=0}
+  navigator.vibrate?.(20);window.agir(t,v,b.dataset.k);if(!/opt|nomme|out|retirer/.test(t)){bloque=t;b.disabled=true;setTimeout(()=>{if(bloque===t){bloque='';cle='';if(!JEU.cle?.(D?.d,D))dessine();else b.disabled=false}},1600)}});
+ app.addEventListener('submit',e=>{e.preventDefault();const f=e.target,i=$('input',f),v=i.value.trim();if(!v)return i.focus();window.agir(f.dataset.t,v);if(f.dataset.garde==null)i.value='';navigator.vibrate?.(20)});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)dit('hi')});
+ setInterval(()=>{dit('hi');dessine()},4000);setInterval(tic,200);dessine()}
+
+TV?tele():telephone();<@/script></body></html></script>
+<script type="text/plain" id="g-pyramide"><!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{--bg:#2a1c0c;--fg:#fff3d9;--c:#f0cf8e;--i:#2a1c0c;--p:#4b361c;--al:#ff9a7a;--ra:.15em;--t:BC,'Arial Narrow',sans-serif;--tw:900;--e0:#8fc7ff;--e1:#ffb35c}*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}
+body{--f:Jost,"Century Gothic",system-ui,sans-serif;background:var(--bg);color:var(--fg);font:500 1rem/1.4 var(--f);min-height:100dvh;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;touch-action:manipulation}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+h1,h2,.ti{font-family:var(--t);font-weight:var(--tw,400);line-height:1.08;text-wrap:balance}
+/* ===== télé ===== */
+body.tv{--u:min(1vw,1.85vh);height:100vh;overflow:hidden;font-size:calc(var(--u)*1.8)}
+.ec{height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.hd{display:flex;align-items:center;gap:calc(var(--u)*2);padding:calc(var(--u)*1.2) calc(var(--u)*3)}.hd .ti{font-size:calc(var(--u)*2.6)}.hd i{flex:1}
+.hd button,.rg button{background:transparent;border:2px solid currentColor;padding:calc(var(--u)*.25) calc(var(--u)*1.1);font-weight:600;font-size:calc(var(--u)*1.4);border-radius:var(--ra)}
+.sc,.ct{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.sc{padding:0 calc(var(--u)*4)}.ct{gap:calc(var(--u)*1.8);width:100%;flex:none}
+.sc h1{font-size:calc(var(--u)*6.4)}.sc h2{font-size:calc(var(--u)*3.6)}.sc p{max-width:60ch;font-size:calc(var(--u)*2.1)}
+.big{background:var(--c);color:var(--i);font-weight:700;border-radius:var(--ra);padding:calc(var(--u)*.9) calc(var(--u)*3);font-size:calc(var(--u)*2.2)}
+.chrono{font-family:var(--t);font-weight:var(--tw,400);font-size:calc(var(--u)*8);line-height:1;font-variant-numeric:tabular-nums}.chrono.vite{color:var(--al)}
+.ft{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*1);padding:calc(var(--u)*1.2) calc(var(--u)*3) calc(var(--u)*1.6)}
+.ft span{background:var(--p);border-radius:var(--ra);padding:calc(var(--u)*.45) calc(var(--u)*1.2);font-weight:600;font-size:calc(var(--u)*1.8)}.ft span b{font-family:var(--t);font-weight:var(--tw,400);margin-left:.5em;font-size:1.25em}.ft .off{opacity:.45}.ft .ici{background:var(--c);color:var(--i)}
+.ft .eq{flex:1;display:flex;align-items:center;gap:calc(var(--u)*1.5);font-size:calc(var(--u)*2.2);padding:calc(var(--u)*.7) calc(var(--u)*2);min-width:0}.ft .eq small{font-size:.72em;font-weight:500;flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ft .eq b{font-size:2em;line-height:1}
+.e0{background:var(--e0)!important;color:#14101c!important}.e1{background:var(--e1)!important;color:#14101c!important}.ft .pale{opacity:.55}
+.sal{height:100%;width:100%;display:grid;grid-template-columns:1fr calc(var(--u)*20);gap:calc(var(--u)*4);align-items:center;text-align:left}
+.sal>div{display:grid;gap:calc(var(--u)*1.9);justify-items:start}.sal h1{font-size:calc(var(--u)*7.4)}.sal .qr{background:#fff;color:#111;padding:calc(var(--u)*1.1);text-align:center;border-radius:var(--ra);display:block;width:100%}.qr svg{display:block;width:100%;height:auto}.qr b{font-size:calc(var(--u)*3);letter-spacing:.08em}
+.rl{list-style:none;padding:0;display:grid;gap:calc(var(--u)*.6);font-size:calc(var(--u)*2);max-width:46ch}
+.opt{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*.6)}.opt span{font-weight:600;min-width:9em}.opt button,.seg button{background:var(--p);border-radius:var(--ra);padding:.35em .9em;font-weight:600}.opt button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.tab{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.2);width:100%}.tab>div{border-radius:var(--ra);padding:calc(var(--u)*1) calc(var(--u)*1.5);min-height:calc(var(--u)*7)}.tab h2{font-size:calc(var(--u)*2.4)}.tab p{font-size:calc(var(--u)*1.7)}
+.pod{display:grid;gap:calc(var(--u)*.8);width:min(100%,calc(var(--u)*56))}.pod div{display:flex;align-items:baseline;gap:1em;background:var(--p);border-radius:var(--ra);padding:calc(var(--u)*.6) calc(var(--u)*2);font-size:calc(var(--u)*2.4);font-weight:600}.pod div:first-child{background:var(--c);color:var(--i);font-size:calc(var(--u)*4)}.pod i{flex:1}.pod b{font-family:var(--t);font-weight:var(--tw,400)}
+/* ===== téléphone ===== */
+body.ph .pg{max-width:32rem;min-height:100dvh;margin:auto;padding:.9rem 1.1rem calc(1.4rem + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:.8rem}
+.tt{display:flex;justify-content:space-between;gap:1rem;font-weight:600}.tt b{font-family:var(--t);font-weight:var(--tw,400);font-size:1.25rem}
+.co{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.8rem}.co.h{justify-content:flex-start}
+body.ph h1{font-size:2.1rem}body.ph h2{font-size:1.4rem}body.ph .mot{font-family:var(--t);font-weight:var(--tw,400);font-size:2.7rem;line-height:1.08;background:var(--fg);color:var(--bg);border-radius:var(--ra);padding:1.6rem 1rem;text-align:center;overflow-wrap:anywhere;text-wrap:balance}
+.bt{display:block;width:100%;min-height:3.5rem;padding:.7rem 1rem;border-radius:var(--ra);background:var(--p);font-weight:700;font-size:1.12rem;text-align:center}.bt.c{background:var(--c);color:var(--i)}.bt.g{min-height:6rem;font-size:1.6rem}.bt.l{text-align:left;font-weight:600;line-height:1.3}.bt[aria-pressed=true]{outline:4px solid var(--fg);outline-offset:-4px}.bt:active{transform:scale(.98)}
+.de{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+body.ph input:not([type=color]){width:100%;min-height:3.5rem;border-radius:var(--ra);border:3px solid var(--fg);background:var(--bg);padding:.5rem .9rem;font-size:1.25rem;font-weight:600}body.ph form{display:grid;gap:.7rem}
+.rg{display:flex;flex-wrap:wrap;gap:.5rem;border-top:2px solid var(--p);padding-top:.8rem}.rg button{flex:1 1 40%;min-height:2.8rem;font-size:1rem}
+.seg{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.seg span{flex:1 1 100%;font-weight:600}.seg button{flex:1;min-height:2.8rem;padding:.3rem .5rem}
+.li{display:grid;gap:.35rem}.li div{display:flex;gap:.6rem;align-items:center;background:var(--p);border-radius:var(--ra);padding:.45rem .8rem;font-weight:600}.li i{flex:1}.li button{background:none;text-decoration:underline;min-height:2.2rem;padding:0 .4rem}
+.av{background:var(--al);color:#14101c;font-weight:700;border-radius:var(--ra);padding:.5rem .8rem}
+body.ph .chrono{font-size:3rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.att{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*.8)}.att span{background:var(--p);padding:.3em 1em;border-radius:var(--ra);font-weight:600;font-size:calc(var(--u)*1.9)}.att .fait{background:var(--fg);color:var(--bg)}.att .ici{background:var(--c);color:var(--i)}
+.mur{display:flex;justify-content:center;gap:calc(var(--u)*.6);width:100%}.mur span,.pyr span{flex:0 1 calc(var(--u)*17);min-width:0;min-height:calc(var(--u)*8);display:grid;place-items:center;background:var(--p);font-weight:700;font-size:calc(var(--u)*2.5);line-height:1.1;padding:calc(var(--u)*.6);overflow-wrap:anywhere;text-align:center}.mur .pl,.pyr .pl{background:var(--c);color:var(--i)}.fi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--u)*4);align-items:center;width:100%}.fi>div:last-child{display:grid;gap:calc(var(--u)*1.6);justify-items:start;text-align:left}.fi h1{font-size:calc(var(--u)*5)}.pyr{display:grid;gap:calc(var(--u)*.6)}.pyr div{display:flex;justify-content:center;gap:calc(var(--u)*.6)}.pyr span{flex:none;width:calc(var(--u)*16);min-height:calc(var(--u)*9)}.pyr .la{box-shadow:0 0 0 calc(var(--u)*.35) var(--fg)}.pyr .man{opacity:.7}.sc h1{font-size:calc(var(--u)*5.2)}body.tv .geant{font-size:calc(var(--u)*9)}.bri{display:flex;gap:.5rem}.bri .bt{flex:1;padding:.5rem .1rem}.bri b{display:block;font-size:1.7rem;line-height:1.1}.bri small{font-size:.8rem;font-weight:600}.inds{font-weight:700;font-size:1.2rem}body.ph .mot{font-size:2.1rem;padding:1.1rem .8rem}</style></head><body><script>"use strict";
+/* ===== Base commune des nouveaux jeux : la télé décide de tout, les téléphones envoient leurs actions ===== */
+const SO=parent.SOIREE_JEU(frameElement),TV=SO.role==='tv';
+{const s=document.createElement('style');s.textContent=parent.SOIREE_POLICES||'';document.head.append(s)}
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rnd=n=>Math.floor(Math.random()*n),mel=a=>{a=[...a];for(let i=a.length;i>1;){const j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const ls={get(k){try{return JSON.parse(localStorage.getItem('soiree-nj-'+k))}catch{return null}},set(k,v){try{localStorage.setItem('soiree-nj-'+k,JSON.stringify(v))}catch{}}};
+const plur=(n,m,p)=>n+' '+(n>1?(p||m+'s'):m);
+const sansAcc=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/gi,'oe').replace(/æ/gi,'ae').toLowerCase();
+/* pioche sans répétition d'une partie à l'autre */
+function pioche(nom,liste,n){let v=ls.get('vu-'+nom)||[],r=liste.map((_,i)=>i).filter(i=>!v.includes(i));if(r.length<n){v=[];r=liste.map((_,i)=>i)}const p=mel(r).slice(0,n);ls.set('vu-'+nom,v.concat(p));return p}
+/* sons */
+const son={a:null,ok_(){try{this.a??=new AudioContext();if(this.a.state!=='running')this.a.resume()}catch{}return this.a},
+ n(f,t,d=0,ty='sine',v=.18,f2){const a=this.ok_();if(!a)return;try{const o=a.createOscillator(),g=a.createGain(),s=a.currentTime+d;o.type=ty;o.frequency.setValueAtTime(f,s);if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+t);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.0001,s+t);o.connect(g).connect(a.destination);o.start(s);o.stop(s+t)}catch{}},
+ ok(){this.n(660,.12,0,'triangle');this.n(990,.25,.1,'triangle')},ko(){this.n(200,.35,0,'sawtooth',.1,110)},tic(){this.n(900,.05,0,'square',.07)},pop(){this.n(420,.08,0,'sine',.14,620)},
+ go(){[392,523,659].forEach((f,i)=>this.n(f,.18,i*.1,'triangle'))},fin(){this.n(500,.7,0,'square',.1,120)},win(){[523,659,784,1047,784,1047].forEach((f,i)=>this.n(f,.28,i*.13,'triangle',.2))}};
+const txtTemps=v=>v?v+' s':'Sans limite';
+const EQ=['Équipe bleue','Équipe orange'];
+const MOTS=`Parapluie|Boulangerie|Vacances|Fantôme|Baguette|Ascenseur|Moustache|Dentiste|Anniversaire|Escargot|Volcan|Trésor|Pirate|Chaussette|Téléphone|Sorcière|Champagne|Bouchon|Réveil|Neige|Cheminée|Camping|Tempête|Miroir|Mariage|Jalousie|Silence|Secret|Courage|Mensonge|Vengeance|Fatigue|Paresse|Gourmandise|Nostalgie|Cauchemar|Vertige|Liberté|Chance|Patience|Pompier|Facteur|Clown|Espion|Président|Chirurgien|Coiffeur|Arbitre|Plombier|Astronaute|Juge|Magicien|Cuisinier|Mannequin|Professeur|Girafe|Requin|Papillon|Hérisson|Crocodile|Kangourou|Araignée|Perroquet|Chameau|Dauphin|Autruche|Moustique|Dinosaure|Licorne|Dragon|Piscine|Désert|Jungle|Phare|Prison|Hôpital|Cimetière|Château|Musée|Casino|Cirque|Théâtre|Cinéma|Gare|Aéroport|Autoroute|Tunnel|Pont|Île|Montagne|Fromage|Chocolat|Moutarde|Pastèque|Huître|Raclette|Croissant|Caramel|Cornichon|Ketchup|Confiture|Omelette|Vinaigre|Piment|Soupe|Guitare|Tambour|Orchestre|Chanson|Karaoké|Tatouage|Parfum|Bijou|Cravate|Perruque|Valise|Passeport|Boussole|Lampe|Bougie|Échelle|Marteau|Aspirateur|Télécommande|Frigo|Poubelle|Serrure|Rideau|Oreiller|Savon|Éponge|Parachute|Fusée|Sous-marin|Trottinette|Tracteur|Ambulance|Taxi|Hélicoptère|Football|Boxe|Ski|Marathon|Médaille|Poker|Échecs|Puzzle|Loterie|Divorce|Héritage|Impôts|Grève|Manifestation|Élection|Procès|Alibi|Otage|Cambriolage|Enquête|Bulletin|Récréation|Punition|Dictée|Diplôme|Examen|Stage|Retraite|Réunion|Salaire|Soleil|Éclipse|Orage|Arc-en-ciel|Brouillard|Canicule|Avalanche|Lune|Étoile|Squelette|Cerveau|Hoquet|Ronflement|Grimace|Chatouille|Bisou|Larme|Sourire|Coup de foudre|Coup de soleil|Boule de neige|Feu d'artifice|Poisson d'avril|Père Noël|Barbecue|Sieste|Régime|Gueule de bois|Labyrinthe|Épouvantail|Momie|Vampire|Robot|Extraterrestre|Aimant|Loupe|Microscope|Satellite|Journal|Dictionnaire|Bibliothèque|Brouillon|Signature|Enveloppe`.split('|');
+/* finale : six mots par thème, du plus simple au plus dur */
+const FIN=`À la plage|Sable|Serviette|Coquillage|Parasol|Marée|Maître-nageur
+Le Nouvel An|Minuit|Champagne|Cotillons|Résolution|Calendrier|Gui
+À l'école|Tableau|Cartable|Cantine|Dictée|Surveillant|Géographie
+Dans la cuisine|Four|Casserole|Tablier|Louche|Épices|Lave-vaisselle
+Le cinéma|Écran|Popcorn|Acteur|Générique|Scénario|Doublage
+À la montagne|Ski|Chalet|Raclette|Télésiège|Avalanche|Marmotte
+Au zoo|Lion|Singe|Cage|Soigneur|Flamant|Ornithorynque
+Le mariage|Robe|Bague|Gâteau|Témoin|Alliance|Belle-mère
+Chez le médecin|Ordonnance|Piqûre|Fièvre|Stéthoscope|Salle d'attente|Tension
+En voiture|Volant|Frein|Ceinture|Péage|Rétroviseur|Embrayage
+Halloween|Citrouille|Bonbon|Sorcière|Toile|Déguisement|Cimetière
+Le football|But|Ballon|Penalty|Vestiaire|Hors-jeu|Prolongation
+Au restaurant|Menu|Serveur|Addition|Pourboire|Sommelier|Réservation
+Le jardin|Fleur|Tondeuse|Arrosoir|Brouette|Compost|Épouvantail
+La musique|Piano|Micro|Concert|Refrain|Partition|Métronome
+Les contes|Princesse|Loup|Ogre|Citrouille|Haricot|Malédiction
+La police|Menottes|Sirène|Voleur|Indice|Garde à vue|Interrogatoire
+L'espace|Fusée|Lune|Planète|Gravité|Télescope|Trou noir
+Le cirque|Clown|Chapiteau|Acrobate|Trapèze|Jongleur|Funambule
+À l'hôtel|Chambre|Clé|Réception|Valise|Peignoir|Minibar
+Le bricolage|Marteau|Vis|Peinture|Perceuse|Niveau|Papier de verre
+Dans l'avion|Pilote|Hublot|Hôtesse|Turbulence|Bagage|Piste
+La mer|Vague|Bateau|Poisson|Phare|Ancre|Épave
+Le corps|Main|Genou|Nombril|Squelette|Omoplate|Tympan`.split('\n').map(l=>l.split('|'));
+const MAXB=5,ETG=[1,1,1,2,2,3];// points des six étages de la finale
+const nm=t=>sansAcc(t).replace(/[^a-z0-9 ]+/g,' ').trim();
+// un indice = un seul mot, et pas un mot de la même famille que la réponse
+const refus=(r,mot)=>{const s=String(r).trim();if(!s||/\s/.test(s)||nm(s).split(' ').length>2)return'Un seul mot !';const a=nm(s).replace(/ /g,'');for(const w of nm(mot).split(' ')){if(w.length<4)continue;const n=Math.min(5,w.length,Math.max(4,w.length-2));if(a.startsWith(w.slice(0,n))&&a.length>3||a.includes(w)||a.length>3&&w.includes(a))return'Trop proche du mot à trouver.'}return''};
+const JEU={id:'pyramide',n:'La Grande Pyramide',min:4,eq:true,parEq:2,
+ opt:[{k:'n',l:'Mots',v:[6,10,14],d:10},{k:'f',l:'Finale',v:[60,90,120,0],d:90,f:v=>v?v+' s':'Sans finale'}],
+ regle:()=>['Un meneur par équipe voit le même mot secret. Ils misent : « je le fais deviner en 5 briques, 4, 3… »','La mise la plus basse joue. Une brique, un indice d’un seul mot, affiché ici. L’équipe répond à voix haute.','5 points en une brique, 1 point en cinq. Raté, l’autre équipe peut voler.','En finale, chaque équipe grimpe sa pyramide contre la montre.'],
+ info:()=>/^f/.test(S.ph)?'Finale':`Mot ${S.x.i} sur ${S.o.n}`,actif:()=>null,
+ debut(){S.x={q:pioche('pyramide',MOTS,S.o.n),i:0,dep:rnd(2),or:[0,0],don:[null,null]};this.suivant()},
+ choisit(e){const x=S.x,l=K.la().filter(p=>p.e===e);x.don[e]=l.length?l[x.or[e]++%l.length].p:null},
+ // le meneur d'une équipe, remplacé s'il a perdu la connexion
+ don(e){const x=S.x,p=K.j(x.don[e]);if(!p||!K.on(p)||p.e!==e||p.out){const l=K.la().filter(z=>z.e===e);if(l.length)x.don[e]=l[0].p}return x.don[e]},
+ suivant(){const x=S.x;if(x.i>=S.o.n){if(!S.o.f)return K.fini();x.ft=S.sc[0]<=S.sc[1]?0:1;x.fn=0;x.th=pioche('pyramide-fin',FIN,2);return this.finale()}
+  x.i++;x.k=x.q[x.i-1];x.dep=1-x.dep;x.te=x.dep;x.b=0;x.bt=null;x.ind=[];x.vol=false;x.av='';this.choisit(0);this.choisit(1);K.ph('mise')},
+ finale(){const x=S.x;x.te=x.fn?1-x.ft:x.ft;this.choisit(x.te);x.pi=[0,1,2,3,4,5];x.ok=[];K.ph('fpret')},
+ joue(e){const x=S.x;x.te=e;x.b=x.b||MAXB;x.bt=e;x.ind=[];K.ph('indice');son.go()},
+ gagne(e){const x=S.x;x.g=MAXB+1-x.b;x.ge=e;S.sc[e]+=x.g;son.win();K.ph('res')},
+ rate(){const x=S.x;son.ko();if(x.ind.length<x.b)return K.ph('indice');x.te=1-x.te;x.vol=true;K.ph('vol')},
+ temps(){if(S.ph==='fjeu')K.ph('fres')},
+ suite(){const x=S.x;switch(S.ph){case'mise':return this.joue(x.bt??x.te);case'indice':x.ind.push('…');return this.rate();case'juge':return this.rate();case'vol':x.g=0;return K.ph('res');case'fpret':return K.ph('fjeu',null,S.o.f);case'fjeu':return K.ph('fres');case'fres':if(!x.fn){x.fn=1;return this.finale()}return K.fini();default:return this.suivant()}},
+ agir(p,t,v,ch){const x=S.x,M=e=>p&&p.p===this.don(e);
+  if(t==='mise'&&S.ph==='mise'&&M(x.te)&&Number.isInteger(v)&&v>=1&&v<=MAXB&&(!x.b||v<x.b)){x.b=v;x.bt=x.te;son.pop();if(v===1)return this.joue(x.te);x.te=1-x.te;return K.ph('mise')}
+  if(t==='laisse'&&S.ph==='mise'&&x.b&&M(x.te))return this.joue(x.bt);
+  if(t==='ind'&&S.ph==='indice'&&M(x.te)){const r=String(v).trim().slice(0,24),n=refus(r,MOTS[x.k])||(x.ind.some(i=>nm(i)===nm(r))?'Déjà donné.':'');if(n){x.av=n;return}x.av='';x.ind.push(r);son.pop();return K.ph('juge')}
+  if(t==='oui'&&(S.ph==='juge'||S.ph==='vol')&&M(S.ph==='vol'?x.te:x.te))return this.gagne(x.te);
+  if(t==='non'&&S.ph==='juge'&&M(x.te))return this.rate();
+  if(t==='non'&&S.ph==='vol'&&M(x.te)){x.g=0;son.ko();return K.ph('res')}
+  if(t==='pret'&&S.ph==='fpret'&&M(x.te)){son.go();return K.ph('fjeu',null,S.o.f)}
+  if(S.ph==='fjeu'&&M(x.te)&&v===x.pi[0]){if(t==='foui'){x.ok.push(x.pi.shift());S.sc[x.te]+=ETG[v];son.ok();if(!x.pi.length){son.win();K.ph('fres')}return}if(t==='fnon'){x.pi.push(x.pi.shift());son.pop();return}}
+  if(t==='apres'&&/res$/.test(S.ph)&&(ch||M(x.te)))return this.suite();return false},
+ ecran(){const x=S.x,N=e=>E(K.j(this.don(e))?.n||'…'),mur=(n,f)=>`<div class="mur">${Array.from({length:n},(_,i)=>f(i)).join('')}</div>`;
+  if(S.ph==='mise')return`<h2>${EQ[x.te]}</h2><h1>${x.b?`${N(x.te)}, moins de ${plur(x.b,'brique')} ?`:`${N(x.te)}, en combien de briques ?`}</h1>${mur(MAXB,i=>`<span class="${x.b&&i<x.b?'pl':''}">${i+1}</span>`)}<p>${x.b?`${EQ[x.bt]} propose ${plur(x.b,'brique')}, pour ${plur(MAXB+1-x.b,'point')}.`:`${N(0)} et ${N(1)} connaissent le mot. Chut !`}</p>`;
+  const briques=mur(x.b||1,i=>`<span class="${x.ind[i]!=null?'pl':''}" ${(x.ind[i]||'').length>12?`style="font-size:calc(var(--u)*${(28/x.ind[i].length).toFixed(2)})"`:''}>${x.ind[i]!=null?E(x.ind[i]):i+1}</span>`);
+  if(S.ph==='indice')return`<h2>${EQ[x.te]}, pour ${plur(MAXB+1-x.b,'point')}</h2>${briques}<h1>${N(x.te)} cherche ${x.ind.length?'un autre':'un'} indice</h1>`;
+  if(S.ph==='juge')return`<h2>${EQ[x.te]}, pour ${plur(MAXB+1-x.b,'point')}</h2>${briques}<h1>Votre réponse ?</h1><p>À voix haute, une seule proposition par brique.</p>`;
+  if(S.ph==='vol')return`<h2>${EQ[x.te]} peut voler ${plur(MAXB+1-x.b,'point')}</h2>${briques}<h1>Une seule réponse !</h1><p>Mettez-vous d’accord, puis répondez à voix haute. ${N(x.te)} connaît le mot et ne dit rien.</p>`;
+  if(S.ph==='res')return`<p>Le mot était</p><h1 class="geant">${E(MOTS[x.k])}</h1>${x.ind.length?briques:''}<h2>${x.g?`${EQ[x.ge]} ${x.vol?'vole':'gagne'} ${plur(x.g,'point')}`:'Personne ne marque'}</h2><button class="big" data-t="apres">Suite</button>`;
+  const T=FIN[x.th[x.fn]],d=S.ph==='fres',B=i=>`<span class="${x.ok.includes(i)?'pl':d?'man':S.ph==='fjeu'&&x.pi[0]===i?'la':''}">${x.ok.includes(i)||d?E(T[i+1]):'+'+ETG[i]}</span>`,py=`<div class="pyr"><div>${B(5)}</div><div>${B(3)}${B(4)}</div><div>${B(0)}${B(1)}${B(2)}</div></div>`,tot=x.ok.reduce((a,i)=>a+ETG[i],0);
+  return`<div class="fi">${py}<div><h2>${EQ[x.te]}</h2><h1>${E(T[0])}</h1>${S.ph==='fpret'?`<p>${N(x.te)} fait deviner six mots, avec des indices d’un seul mot, à voix haute. Le chrono part quand ${N(x.te)} touche son téléphone.</p>`:d?`<p>${x.ok.length===6?'Le sommet est atteint !':plur(x.ok.length,'mot trouvé','mots trouvés')} +${tot}</p><button class="big" data-t="apres">Suite</button>`:'<div class="chrono"></div>'}</div></div>`},
+ vue(p){const x=S.x,f=/^f/.test(S.ph),me=p.p===this.don(p.e)&&!p.out,voit=me||p.out;return{i:x.i,te:x.te,me:me&&p.e===x.te,au:me&&p.e!==x.te,q:K.j(this.don(x.te))?.n,k:!f&&(voit||S.ph==='res')?x.k:null,b:x.b,bt:x.bt,ind:x.ind,av:S.ph==='indice'?x.av:'',vol:x.vol,g:S.ph==='res'?x.g:0,ge:x.ge,
+  ft:f?x.th[x.fn]:null,fk:S.ph==='fjeu'&&((me&&p.e===x.te)||p.out)?x.pi[0]:null,ok:f?x.ok:0}},
+ tel(d,m,D){const mi=m.e===d.te,W=d.k!=null?`<div class="mot">${E(MOTS[d.k])}</div>`:'',q=E(d.q||'…'),sui=D.chef||d.me?'<button class="bt c g" data-t="apres">Suite</button>':'',ind=d.ind?.length?`<p class="inds">${d.ind.map(E).join(', ')}</p>`:'';
+  if(D.ph==='mise'){if(d.me)return`<div class="co h"><p>Ton mot secret</p>${W}<h1>${d.b?`Ils le font en ${d.b}. Et toi ?`:'En combien de briques ?'}</h1><div class="bri">${[5,4,3,2,1].filter(n=>!d.b||n<d.b).map(n=>`<button class="bt" data-t="mise" data-v="${n}"><b>${n}</b><small>${plur(6-n,'point')}</small></button>`).join('')}</div>${d.b?'<button class="bt c" data-t="laisse">Je vous laisse jouer</button>':''}</div>`;
+   if(W)return`<div class="co"><p>${m.out?'Le mot':'Ton mot secret'}</p>${W}<p>${q} réfléchit à sa mise.</p></div>`;return`<div class="co"><h1>Les meneurs misent</h1><p>Moins il y a de briques, plus il y a de points.</p></div>`}
+  if(D.ph==='indice'){if(d.me)return`<div class="co h">${W}<h1>Brique ${d.ind.length+1} sur ${d.b}</h1>${ind}<form data-t="ind" ><input id="pi" maxlength="24" autocomplete="off" enterkeyhint="send" aria-label="Ton indice" placeholder="Un seul mot"><button class="bt c">Poser la brique</button></form>${d.av?`<p class="av">${E(d.av)}</p>`:'<p>Pas de mot de la même famille. Et tu ne parles pas !</p>'}</div>`;
+   return`<div class="co">${W}<h1>${q} prépare ${d.ind.length?'un autre':'un'} indice</h1>${ind}</div>`}
+  if(D.ph==='juge'){if(d.me)return`<div class="co">${W}<p>Écoute ton équipe.</p><button class="bt c g" data-t="oui">Trouvé !</button><button class="bt g" data-t="non">Raté</button></div>`;return`<div class="co">${W}<h1>${mi?'Réponds à voix haute !':'L’autre équipe répond'}</h1>${ind}<p>${mi?'Une seule proposition par brique.':'Retiens les indices, vous pourrez peut-être voler.'}</p></div>`}
+  if(D.ph==='vol'){if(d.me)return`<div class="co">${W}<p>Ton équipe tente de voler. Ne dis rien, écoute sa réponse.</p><button class="bt c g" data-t="oui">Trouvé !</button><button class="bt g" data-t="non">Raté</button></div>`;return`<div class="co">${W}<h1>${mi?'À vous de voler !':'Ils tentent de voler'}</h1>${ind}</div>`}
+  if(D.ph==='res')return`<div class="co">${W}<h1>${!d.g?'Personne ne marque':m.out?'':d.ge===m.e?'+'+d.g+' pour vous':'+'+d.g+' pour eux'}</h1>${sui}</div>`;
+  const T=FIN[d.ft];if(D.ph==='fpret')return d.me?`<div class="co"><h1>${E(T[0])}</h1><p>Six mots à faire deviner. Des indices d’un seul mot, à voix haute, autant que tu veux.</p><button class="bt c g" data-t="pret">Je suis prêt</button></div>`:`<div class="co"><h1>${E(T[0])}</h1><p>${mi?`${q} va te faire deviner six mots.`:'L’autre équipe grimpe sa pyramide.'}</p></div>`;
+  if(D.ph==='fjeu')return d.fk!=null?`<div class="tt"><span class="chrono"></span><span>${E(T[0])}</span></div><div class="co"><div class="mot">${E(T[d.fk+1])}</div>${d.me?`<button class="bt c g" data-t="foui" data-v="${d.fk}">Trouvé, +${ETG[d.fk]}</button><button class="bt" data-t="fnon" data-v="${d.fk}">Passer ce mot</button>`:''}</div>`:`<div class="co"><div class="chrono"></div><h1>${mi?'Devine à voix haute !':'Surveille les indices'}</h1></div>`;
+  return`<div class="co"><h1>${plur(d.ok.length,'mot trouvé','mots trouvés')}</h1>${sui}</div>`}};
+
+const TOP='nj/'+SO.code+'/'+JEU.id+'/',app=document.createElement('div');document.body.append(app);
+document.body.className=TV?'tv':'ph';document.title=JEU.n;
+let S,K; // S : état de la partie (télé), K : outils donnés aux jeux
+
+/* ================= TÉLÉ ================= */
+function tele(){
+ son.ok_();const cle=JEU.id;S=SO.neuf?null:ls.get(cle);
+ const neuf=()=>({code:SO.code,ph:'lobby',st:1,P:[],o:Object.fromEntries(JEU.opt.map(o=>[o.k,o.d])),sc:[0,0],fin:0,dur:0,pause:0,x:{}});
+ if(!S||S.code!==SO.code)S=neuf();else{for(const p of S.P)p.vu=Date.now();if(S.fin)S.fin=Math.max(S.fin,Date.now()+6000)}
+ let seq=Date.now(),html='';const c=SO.mqtt.connect();
+ const on=p=>p&&Date.now()-p.vu<14000;
+ K={on,eq:()=>JEU.eq===true||(JEU.eq&&S.o[JEU.eq]==='eq'),
+  js:()=>S.P.filter(p=>!p.out),la:()=>S.P.filter(p=>!p.out&&on(p)),de:e=>S.P.filter(p=>!p.out&&p.e===e),j:id=>S.P.find(p=>p.p===id),
+  chef:()=>S.P.find(p=>p.mj&&on(p))||S.P.find(on),
+  ph(ph,x,sec){S.ph=ph;S.st++;if(x)Object.assign(S.x,x);K.chrono(sec||0)},
+  chrono(s){S.dur=s;S.fin=s?Date.now()+s*1000:0;S.pause=0},
+  fini(){K.ph('fin');son.win()},
+  maj(){ls.set(cle,S);ecran();envoie()}};
+ const classe=()=>K.eq()?[0,1].map(e=>({n:EQ[e],s:S.sc[e],e})).sort((a,b)=>b.s-a.s):[...K.js()].sort((a,b)=>b.s-a.s);
+ const reste=()=>S.pause||(S.fin?Math.max(0,S.fin-Date.now()):0);
+ const manque=()=>{const l=K.la();if(K.eq()){const k=JEU.parEq||1;return[0,1].every(e=>l.filter(p=>p.e===e).length>=k)?'':`Il faut au moins ${plur(k,'joueur')} dans chaque équipe.`};return l.length<JEU.min?`Il manque ${plur(JEU.min-l.length,'joueur')}.`:''};
  function envoie(seul){if(!c.connected)return;const h=K.chef(),base={s:++seq,ph:S.ph,st:S.st,l:reste(),t:!!S.fin||!!S.pause,pa:!!S.pause,o:S.o,sc:S.sc,eq:K.eq(),q:S.ph==='lobby'?manque():'',P:S.P.map(p=>({p:p.p,n:p.n,e:p.e,s:p.s,on:on(p),out:p.out}))};
   for(const p of S.P)if((!seul||seul===p)&&(on(p)))c.publish(TOP+'p/'+p.p,JSON.stringify({...base,chef:p===h,mj:p.mj,d:S.ph==='lobby'||S.ph==='fin'?null:JEU.vue(p)}))}
  function options(tag){return JEU.opt.map(o=>`<div class="${tag}"><span>${o.l}</span>${o.v.map(v=>`<button data-t="opt" data-k="${o.k}" data-v="${v}" aria-pressed="${S.o[o.k]===v}">${o.f?o.f(v):v}</button>`).join('')}</div>`).join('')}
@@ -11544,10 +11783,11 @@ const JEUX={
  ordre:{n:'Le Bon Ordre',d:'Cinq événements à remettre dans l’ordre',j:'Même tout seul, 10 min',k:['nj-ordre']},
  carte:{n:'Sur la Carte',d:'Pose ton point le plus près possible',j:'Même tout seul, 10 min',k:['nj-carte']},
  coffre:{n:'Le Grand Coffre',d:'Garder les points, ou tout risquer',j:'2 équipes, 20 min',k:['nj-coffre']},
- top5:{n:'Top 5',d:'Retrouvez les cinq réponses cachées',j:'2 équipes, 20 min',k:['nj-top5']}};
+ top5:{n:'Top 5',d:'Retrouvez les cinq réponses cachées',j:'2 équipes, 20 min',k:['nj-top5']},
+ pyramide:{n:'La Grande Pyramide',d:'Un mot par indice, le moins possible',j:'2 équipes, dès 4 joueurs, 20 min',k:['nj-pyramide']}};
 /* rangement : sur la télé de gauche à droite, sur le téléphone par groupe */
-const RAYONS=[['En équipe',['casse','coupez','sauce','coffre','top5']],['Chacun pour soi',['son','chiffre','minute']],['Même tout seul',['zoom','ordre','carte','reflexe','mot']]];
-const ORDRE=['casse','son','top5','coupez','carte','sauce','zoom','chiffre','ordre','minute','reflexe','coffre','mot'];
+const RAYONS=[['En équipe',['casse','coupez','sauce','coffre','top5','pyramide']],['Chacun pour soi',['son','chiffre','minute']],['Même tout seul',['zoom','ordre','carte','reflexe','mot']]];
+const ORDRE=['casse','son','top5','coupez','carte','sauce','zoom','pyramide','chiffre','ordre','minute','reflexe','coffre','mot'];
 /* illustrations dessinées pour le menu, à la couleur de chaque jeu */
 const tr=(n,r1,r2,w,f=0,t=360)=>Array.from({length:n},(_,i)=>{const a=(f+i*t/(t===360?n:n-1)-90)*Math.PI/180,p=r=>(100+r*Math.cos(a)).toFixed(1)+' '+(100+r*Math.sin(a)).toFixed(1);return`<path stroke-width="${w}" d="M${p(r1)}L${p(r2)}"/>`}).join('');
 const DESSIN={
@@ -11563,7 +11803,8 @@ const DESSIN={
  ordre:`<path stroke-width="9" stroke-linecap="round" d="M34 20v160"/>${[34,78,122,166].map((y,i)=>`<circle class="p" cx="34" cy="${y}" r="13"/><rect class="p" x="62" y="${y-15}" width="${[120,84,132,100][i]}" height="30" rx="4"/>`).join('')}`,
  carte:`<path stroke-width="8" stroke-linejoin="round" d="M12 74l52-20 72 24 52-20v110l-52 20-72-24-52 20zM64 54v110M136 78v110"/><g class="tn" style="transform-origin:100px 130px;animation:pouls 1.8s ease-out infinite"><path class="p" d="M100 132c-10-26-36-38-36-68a36 36 0 0 1 72 0c0 30-26 42-36 68z"/><circle class="v" cx="100" cy="64" r="14"/></g>`,
  coffre:`<path class="p" d="M14 92h172v84H14z"/><path class="p" d="M14 82c0-62 172-62 172 0z"/><path stroke="var(--fond)" stroke-width="8" d="M46 42v134M154 42v134"/><g class="tn" style="transform-origin:100px 100px;animation:pouls 1.9s ease-out infinite"><circle cx="100" cy="100" r="25" fill="var(--fond)" stroke="none"/><path class="p" d="M100 84a9 9 0 0 1 5 16l4 18H91l4-18a9 9 0 0 1 5-16z"/></g>`,
- top5:`${[0,1,2,3,4].map(i=>`<rect class="p" x="${12+i*9}" y="${20+i*34}" width="${176-i*18}" height="26" rx="5" ${i>2?'opacity=".55"':''}/>`).join('')}<g class="tn" style="transform-origin:150px 150px;animation:pouls 1.6s ease-out infinite"><path stroke-width="14" stroke-linecap="round" d="M128 150l20 20 40-46"/></g>`};
+ top5:`${[0,1,2,3,4].map(i=>`<rect class="p" x="${12+i*9}" y="${20+i*34}" width="${176-i*18}" height="26" rx="5" ${i>2?'opacity=".55"':''}/>`).join('')}<g class="tn" style="transform-origin:150px 150px;animation:pouls 1.6s ease-out infinite"><path stroke-width="14" stroke-linecap="round" d="M128 150l20 20 40-46"/></g>`,
+ pyramide:`<path class="p" d="M100 16l90 160H10z"/><path stroke="var(--fond)" stroke-width="6" d="M68 72h64M40 122h120M100 72v50M72 122v54M128 122v54"/><g class="tn" style="transform-origin:100px 50px;animation:pouls 2s ease-out infinite"><circle class="v" cx="100" cy="54" r="9"/></g>`};
 const art=j=>`<svg class="art" viewBox="0 0 200 200" aria-hidden="true">${DESSIN[j]}</svg>`;
 const raies=()=>`<div class="raies" aria-hidden="true">${ORDRE.map(j=>`<i class="${j}"></i>`).join('')}</div>`;
 /* l'impact : la couleur du jeu balaie l'écran et son nom frappe */
@@ -11716,7 +11957,7 @@ function telephone(code){
 
 /* ============ ACCUEIL ============ */
 function accueil(){document.body.className='ph';const t=ls.get('tv');
- root.innerHTML=`<main class="pg">${raies()}<h1>La Soirée du Nouvel An</h1><p>Treize jeux, un seul code.</p><button class="bt" id="tv">${t?.code?'Reprendre la soirée sur cette télé':'Cet écran est la télé'}</button><form><label>Avec un téléphone, tape le code affiché sur la télé<input id="cd" maxlength="5" autocapitalize="characters" autocomplete="off"></label><p></p><button class="bt s">Rejoindre</button></form><h2>Sans connexion</h2><button class="bt s" data-c="casse">Carnet de secours du Casse de Minuit</button><button class="bt s" data-c="coupez">Coupez ! : toutes les répliques et celles déjà passées</button></main>`;
+ root.innerHTML=`<main class="pg">${raies()}<h1>La Soirée du Nouvel An</h1><p>Quatorze jeux, un seul code.</p><button class="bt" id="tv">${t?.code?'Reprendre la soirée sur cette télé':'Cet écran est la télé'}</button><form><label>Avec un téléphone, tape le code affiché sur la télé<input id="cd" maxlength="5" autocapitalize="characters" autocomplete="off"></label><p></p><button class="bt s">Rejoindre</button></form><h2>Sans connexion</h2><button class="bt s" data-c="casse">Carnet de secours du Casse de Minuit</button><button class="bt s" data-c="coupez">Coupez ! : toutes les répliques et celles déjà passées</button></main>`;
  $('#tv').onclick=()=>{root.innerHTML='';tele()};
  $('form').onsubmit=e=>{e.preventDefault();const c=$('#cd').value.trim().toUpperCase();if(/^[A-Z]{5}$/.test(c)){history.replaceState(null,'','#'+c);root.innerHTML='';telephone(c)}else $('#cd').focus()};
  root.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const j=b.dataset.c;root.style.cssText='display:flex;flex-direction:column;height:100dvh';root.innerHTML=`<div class="haut"><span>${JEUX[j].n}</span><i></i><button onclick="location.reload()">Retour</button></div>`;const go=()=>ouvrir(j,{role:'carnet',code:'',nom:''},go);go()})}
